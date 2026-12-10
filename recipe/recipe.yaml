@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pytest-deadfixtures
+  version: "4.0.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/p/pytest-deadfixtures/pytest_deadfixtures-${{ version }}.tar.gz
+  sha256: 0ea8cb729774b91332eecdfd85508d3d5562a4ecc762b668f422c9f7c6d0802d
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - hatch-vcs
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - pytest >=3.0.0
+
+tests:
+  - python:
+      imports:
+        - pytest_deadfixtures
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: A simple plugin to list unused fixtures in pytest
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/jllorencetti/pytest-deadfixtures
+
+extra:
+  recipe-maintainers:
+    - rxm7706
